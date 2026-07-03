@@ -1,0 +1,23 @@
+type Book{
+    id : ID
+    name: String
+    author: String
+    price: Float
+    version: Int
+}
+
+type Query{
+    books: [Book]
+    bookById(id: ID!): Book
+    bookByName(name: String!): Book
+    booksByAuthor(author: String!): [Book]
+}
+
+type Mutation{
+    addBook(
+        name: String!
+        author: String!
+        price: Float
+        version: Int
+    ): Book
+}
